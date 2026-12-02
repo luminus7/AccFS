@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+<title id="title">AccFS conceptual architecture</title><desc id="desc">Application updates are staged in DRAM, allocated with inode-local placement, and coalesced for coordinated CPU and DSA persistence.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#64748b"/></marker><style>text{font-family:Arial,sans-serif;fill:#1e2b60}.small{font-size:13px}.label{font-size:15px;font-weight:700}.step{font-size:12px;font-weight:700;letter-spacing:.8px}.arrow{stroke:#64748b;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+<rect x="1" y="1" width="958" height="338" rx="18" fill="#fff" stroke="#dbe2ef"/>
+<text x="480" y="28" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">ACCFS · CONCEPTUAL DESIGN</text>
+<rect x="24" y="94" width="132" height="142" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="90" y="119" class="label" text-anchor="middle">Applications</text>
+<g fill="#b02520"><rect x="45" y="143" width="18" height="18" rx="3"/><rect x="70" y="143" width="18" height="18" rx="3"/><rect x="95" y="143" width="18" height="18" rx="3"/><rect x="120" y="143" width="15" height="18" rx="3"/></g>
+<text x="90" y="185" class="small" text-anchor="middle">Fine-grained</text><text x="90" y="202" class="small" text-anchor="middle">updates</text>
+<path class="arrow" d="M156 165H184"/>
+<rect x="188" y="46" width="546" height="248" rx="15" fill="#f8fafc" stroke="#bcc9de"/>
+<rect x="204" y="65" width="155" height="210" rx="10" fill="#eef2ff" stroke="#b8c5ea"/>
+<text x="281.5" y="88" class="step" text-anchor="middle">01 · TEMPORAL</text><text x="281.5" y="112" class="label" text-anchor="middle">Opportunistic</text><text x="281.5" y="130" class="label" text-anchor="middle">staging</text>
+<rect x="221" y="151" width="121" height="61" rx="7" fill="white" stroke="#b8c5ea"/><text x="281.5" y="169" class="small" text-anchor="middle">DRAM</text>
+<g fill="#657dc6"><rect x="233" y="180" width="22" height="19" rx="2"/><rect x="258" y="180" width="22" height="19" rx="2"/><rect x="283" y="180" width="22" height="19" rx="2"/><rect x="308" y="180" width="22" height="19" rx="2"/></g>
+<text x="281.5" y="238" class="small" text-anchor="middle">Coalesce over time</text>
+<path class="arrow" d="M359 180H376"/>
+<rect x="380" y="65" width="155" height="210" rx="10" fill="#e9f5f0" stroke="#a5d0bc"/>
+<text x="457.5" y="88" class="step" text-anchor="middle">02 · SPATIAL</text><text x="457.5" y="112" class="label" text-anchor="middle">Localized space</text><text x="457.5" y="130" class="label" text-anchor="middle">management</text>
+<rect x="397" y="151" width="121" height="61" rx="7" fill="white" stroke="#a5d0bc"/><text x="457.5" y="169" class="small" text-anchor="middle">Inode-local region</text><rect x="410" y="180" width="95" height="19" rx="3" fill="#318566"/>
+<text x="457.5" y="238" class="small" text-anchor="middle">Coalesce in space</text>
+<path class="arrow" d="M535 180H552"/>
+<rect x="556" y="65" width="162" height="210" rx="10" fill="#fff4eb" stroke="#e7b9a2"/>
+<text x="637" y="88" class="step" text-anchor="middle">03 · COORDINATION</text><text x="637" y="112" class="label" text-anchor="middle">Acceleration</text><text x="637" y="130" class="label" text-anchor="middle">coordination</text>
+<rect x="572" y="149" width="130" height="30" rx="5" fill="white" stroke="#e7b9a2"/><text x="637" y="168" class="small" text-anchor="middle">Scheduling</text>
+<path d="M637 179V188M603 188H671M603 188V197M671 188V197" stroke="#64748b" fill="none" stroke-width="1.6"/>
+<rect x="572" y="197" width="62" height="30" rx="5" fill="#1e2b60"/><rect x="640" y="197" width="62" height="30" rx="5" fill="#b02520"/><text x="603" y="217" font-size="14" font-weight="700" text-anchor="middle" style="fill:white">CPU</text><text x="671" y="217" font-size="14" font-weight="700" text-anchor="middle" style="fill:white">DSA</text>
+<text x="637" y="249" class="small" text-anchor="middle">Balance execution</text>
+<path class="arrow" d="M734 165H762"/>
+<rect x="766" y="94" width="170" height="142" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="851" y="119" class="label" text-anchor="middle">NVM</text><rect x="789" y="144" width="124" height="25" rx="4" fill="#1e2b60"/><rect x="789" y="176" width="124" height="15" rx="4" fill="#b02520"/>
+<text x="851" y="213" class="small" text-anchor="middle">Persistent updates</text>
+<text x="480" y="321" font-size="13" text-anchor="middle" fill="#64748b">Restructure requests for efficient accelerator use, rather than offloading every operation.</text>
+</svg>
